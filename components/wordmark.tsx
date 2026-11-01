@@ -1,0 +1,14 @@
+import { cn } from '@/lib/utils'
+
+export function Wordmark({ className }: { className?: string }) {
+  return (
+    <span
+      className={cn('font-bold tracking-tight text-foreground', className)}
+      aria-label="TEC2WENTY"
+    >
+      <span aria-hidden="true">
+        TEC<span className="text-electric">2</span>WENTY
+      </span>
+    </span>
+  )
+}
