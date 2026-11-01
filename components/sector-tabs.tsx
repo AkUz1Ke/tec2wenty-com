@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
 
 const sectorTabs = [
+  { href: '/t20', label: 'T20' },
   { href: '/tech', label: 'Tech' },
   { href: '/energy', label: 'Energy' },
   { href: '/crypto', label: 'Crypto' },

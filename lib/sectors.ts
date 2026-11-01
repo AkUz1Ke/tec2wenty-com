@@ -43,6 +43,8 @@ export const sectors: Sector[] = [
       { ticker: 'SAP', name: 'SAP', region: 'Frankfurt', price: 241.02, change: 0.47, weight: 7.3 },
       { ticker: 'INFY', name: 'Infosys', region: 'Mumbai', price: 21.66, change: -0.29, weight: 5.1 },
       { ticker: 'NPN', name: 'Naspers', region: 'Johannesburg', price: 3920.0, change: 1.58, weight: 4.4 },
+      { ticker: 'SCOM', name: 'Safaricom', region: 'Nairobi', price: 17.85, change: 2.94, weight: 3.8 },
+      { ticker: 'SE', name: 'Sea Limited', region: 'Singapore', price: 118.2, change: -0.95, weight: 3.2 },
     ],
   },
   {
@@ -64,6 +66,8 @@ export const sectors: Sector[] = [
       { ticker: 'SOL', name: 'Sasol', region: 'Johannesburg', price: 98.4, change: 1.94, weight: 6.7 },
       { ticker: 'SEPLAT', name: 'Seplat Energy', region: 'Lagos', price: 5600.0, change: 2.62, weight: 5.3 },
       { ticker: 'ORSTED', name: 'Orsted', region: 'Copenhagen', price: 412.3, change: -1.41, weight: 4.8 },
+      { ticker: 'RELIANCE', name: 'Reliance Industries', region: 'Mumbai', price: 1286.4, change: 0.84, weight: 4.1 },
+      { ticker: 'PETR4', name: 'Petrobras', region: 'São Paulo', price: 37.62, change: 1.33, weight: 3.9 },
     ],
   },
   {
@@ -85,6 +89,8 @@ export const sectors: Sector[] = [
       { ticker: 'USDC', name: 'USD Coin', region: 'Global', price: 1.0, change: 0.0, weight: 8.1 },
       { ticker: 'LINK', name: 'Chainlink', region: 'Global', price: 21.36, change: 4.48, weight: 4.6 },
       { ticker: 'XRP', name: 'XRP', region: 'Global', price: 2.31, change: -0.57, weight: 3.9 },
+      { ticker: 'TON', name: 'Toncoin', region: 'Global', price: 5.42, change: 5.12, weight: 2.4 },
+      { ticker: 'AVAX', name: 'Avalanche', region: 'Global', price: 38.9, change: -2.08, weight: 2.1 },
     ],
   },
 ]
