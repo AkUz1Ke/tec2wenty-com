@@ -4,19 +4,22 @@ import { Wordmark } from '@/components/wordmark'
 
 export function SiteHeader() {
   return (
-    <header className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-6">
-      <Link href="/" className="text-xl" aria-label="TEC2WENTY home">
+    <header className="mx-auto grid w-full max-w-7xl grid-cols-[1fr_auto] items-center gap-4 px-6 py-6 lg:grid-cols-[1fr_auto_1fr]">
+      <Link href="/" className="justify-self-start text-xl" aria-label="TEC2WENTY home">
         <Wordmark />
       </Link>
-      <nav aria-label="Primary" className="flex items-center gap-6 text-sm">
+      <nav
+        aria-label="Primary"
+        className="col-span-2 row-start-2 -mx-6 overflow-x-auto px-6 lg:col-span-1 lg:row-start-auto lg:mx-0 lg:justify-self-center lg:px-0"
+      >
         <SectorTabs />
-        <Link
-          href="/#waitlist"
-          className="hidden rounded-sm border border-input px-4 py-2 font-medium text-foreground transition-colors hover:border-gold hover:text-gold sm:inline-block"
-        >
-          Join waitlist
-        </Link>
       </nav>
+      <Link
+        href="/#waitlist"
+        className="justify-self-end whitespace-nowrap rounded-sm border border-input px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-gold hover:text-gold"
+      >
+        Join waitlist
+      </Link>
     </header>
   )
 }
