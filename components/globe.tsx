@@ -5,23 +5,71 @@ import { geoEquirectangular, geoInterpolate, geoPath } from 'd3-geo'
 import { feature } from 'topojson-client'
 import landTopology from 'world-atlas/land-110m.json'
 
-type City = { name: string; lat: number; lon: number }
+type Tier = 'focus' | 'major' | 'regional'
+type City = { name: string; lat: number; lon: number; tier: Tier }
 
 const CITIES: City[] = [
-  { name: 'New York', lat: 40.71, lon: -74.01 },
-  { name: 'London', lat: 51.51, lon: -0.13 },
-  { name: 'Zurich', lat: 47.38, lon: 8.54 },
-  { name: 'Dubai', lat: 25.2, lon: 55.27 },
-  { name: 'Mumbai', lat: 19.08, lon: 72.88 },
-  { name: 'Singapore', lat: 1.35, lon: 103.82 },
-  { name: 'Hong Kong', lat: 22.32, lon: 114.17 },
-  { name: 'Tokyo', lat: 35.68, lon: 139.69 },
-  { name: 'Sydney', lat: -33.87, lon: 151.21 },
-  { name: 'São Paulo', lat: -23.55, lon: -46.63 },
-  { name: 'Johannesburg', lat: -26.2, lon: 28.05 },
+  { name: 'Blantyre', lat: -15.79, lon: 35.01, tier: 'focus' },
+
+  { name: 'New York', lat: 40.71, lon: -74.01, tier: 'major' },
+  { name: 'London', lat: 51.51, lon: -0.13, tier: 'major' },
+  { name: 'Zurich', lat: 47.38, lon: 8.54, tier: 'major' },
+  { name: 'Dubai', lat: 25.2, lon: 55.27, tier: 'major' },
+  { name: 'Mumbai', lat: 19.08, lon: 72.88, tier: 'major' },
+  { name: 'Singapore', lat: 1.35, lon: 103.82, tier: 'major' },
+  { name: 'Hong Kong', lat: 22.32, lon: 114.17, tier: 'major' },
+  { name: 'Tokyo', lat: 35.68, lon: 139.69, tier: 'major' },
+  { name: 'Sydney', lat: -33.87, lon: 151.21, tier: 'major' },
+  { name: 'São Paulo', lat: -23.55, lon: -46.63, tier: 'major' },
+  { name: 'Johannesburg', lat: -26.2, lon: 28.05, tier: 'major' },
+  { name: 'Lagos', lat: 6.52, lon: 3.38, tier: 'major' },
+  { name: 'Nairobi', lat: -1.29, lon: 36.82, tier: 'major' },
+  { name: 'Cairo', lat: 30.04, lon: 31.24, tier: 'major' },
+
+  { name: 'Casablanca', lat: 33.57, lon: -7.59, tier: 'regional' },
+  { name: 'Dakar', lat: 14.72, lon: -17.47, tier: 'regional' },
+  { name: 'Abidjan', lat: 5.36, lon: -4.01, tier: 'regional' },
+  { name: 'Accra', lat: 5.6, lon: -0.19, tier: 'regional' },
+  { name: 'Kinshasa', lat: -4.44, lon: 15.27, tier: 'regional' },
+  { name: 'Luanda', lat: -8.84, lon: 13.23, tier: 'regional' },
+  { name: 'Addis Ababa', lat: 8.98, lon: 38.76, tier: 'regional' },
+  { name: 'Kigali', lat: -1.95, lon: 30.06, tier: 'regional' },
+  { name: 'Dar es Salaam', lat: -6.79, lon: 39.21, tier: 'regional' },
+  { name: 'Lusaka', lat: -15.39, lon: 28.32, tier: 'regional' },
+  { name: 'Lilongwe', lat: -13.96, lon: 33.79, tier: 'regional' },
+  { name: 'Harare', lat: -17.83, lon: 31.05, tier: 'regional' },
+  { name: 'Maputo', lat: -25.97, lon: 32.57, tier: 'regional' },
+  { name: 'Gaborone', lat: -24.63, lon: 25.92, tier: 'regional' },
+  { name: 'Windhoek', lat: -22.56, lon: 17.08, tier: 'regional' },
+  { name: 'Cape Town', lat: -33.92, lon: 18.42, tier: 'regional' },
+  { name: 'Port Louis', lat: -20.16, lon: 57.5, tier: 'regional' },
+
+  { name: 'Toronto', lat: 43.65, lon: -79.38, tier: 'regional' },
+  { name: 'San Francisco', lat: 37.77, lon: -122.42, tier: 'regional' },
+  { name: 'Mexico City', lat: 19.43, lon: -99.13, tier: 'regional' },
+  { name: 'Paris', lat: 48.86, lon: 2.35, tier: 'regional' },
+  { name: 'Frankfurt', lat: 50.11, lon: 8.68, tier: 'regional' },
+  { name: 'Istanbul', lat: 41.01, lon: 28.98, tier: 'regional' },
+  { name: 'Riyadh', lat: 24.71, lon: 46.68, tier: 'regional' },
+  { name: 'Shanghai', lat: 31.23, lon: 121.47, tier: 'regional' },
+  { name: 'Seoul', lat: 37.57, lon: 126.98, tier: 'regional' },
+  { name: 'Jakarta', lat: -6.21, lon: 106.85, tier: 'regional' },
 ]
 
 const ROUTES: [string, string][] = [
+  ['Blantyre', 'Johannesburg'],
+  ['Blantyre', 'Nairobi'],
+  ['Blantyre', 'Lilongwe'],
+  ['Blantyre', 'Lusaka'],
+  ['Blantyre', 'Harare'],
+  ['Blantyre', 'Maputo'],
+  ['Blantyre', 'Dar es Salaam'],
+  ['Blantyre', 'Port Louis'],
+  ['Blantyre', 'Dubai'],
+  ['Blantyre', 'London'],
+  ['Blantyre', 'Mumbai'],
+  ['Blantyre', 'Lagos'],
+
   ['New York', 'London'],
   ['London', 'Zurich'],
   ['Zurich', 'Dubai'],
@@ -36,14 +84,48 @@ const ROUTES: [string, string][] = [
   ['São Paulo', 'Johannesburg'],
   ['Johannesburg', 'Dubai'],
   ['London', 'Johannesburg'],
+
+  ['London', 'Lagos'],
+  ['Lagos', 'Accra'],
+  ['Accra', 'Abidjan'],
+  ['Abidjan', 'Dakar'],
+  ['Dakar', 'Casablanca'],
+  ['Casablanca', 'Paris'],
+  ['Lagos', 'Kinshasa'],
+  ['Kinshasa', 'Luanda'],
+  ['Luanda', 'Windhoek'],
+  ['Windhoek', 'Cape Town'],
+  ['Cape Town', 'Johannesburg'],
+  ['Johannesburg', 'Gaborone'],
+  ['Lagos', 'Nairobi'],
+  ['Nairobi', 'Kigali'],
+  ['Nairobi', 'Addis Ababa'],
+  ['Addis Ababa', 'Cairo'],
+  ['Cairo', 'Riyadh'],
+  ['Cairo', 'London'],
+  ['Nairobi', 'Dubai'],
+  ['Nairobi', 'Mumbai'],
+  ['Lagos', 'New York'],
+
+  ['New York', 'Toronto'],
+  ['New York', 'San Francisco'],
+  ['New York', 'Mexico City'],
+  ['San Francisco', 'Tokyo'],
+  ['London', 'Frankfurt'],
+  ['Frankfurt', 'Istanbul'],
+  ['Istanbul', 'Dubai'],
+  ['Riyadh', 'Dubai'],
+  ['Hong Kong', 'Shanghai'],
+  ['Shanghai', 'Seoul'],
+  ['Singapore', 'Jakarta'],
 ]
 
 const GOLD = '217, 178, 76'
 const WHITE = '255, 255, 255'
 const DOT_STEP_DEG = 1.25
 const ARC_SEGMENTS = 72
-const ARC_PERIOD_MS = 7000
-const ARC_STAGGER_MS = 480
+const ARC_PERIOD_MS = 9000
+const GOLDEN_FRACTION = 0.6180339887
 const DEG = Math.PI / 180
 
 function toVector(lon: number, lat: number): [number, number, number] {
@@ -107,7 +189,10 @@ function buildArcs() {
       points[i * 3 + 1] = y * h
       points[i * 3 + 2] = z * h
     }
-    return { points, toIndex: CITIES.indexOf(b) }
+    const touchesFocus = a.tier === 'focus' || b.tier === 'focus'
+    const majorOnly = a.tier !== 'regional' && b.tier !== 'regional'
+    const baseAlpha = touchesFocus ? 0.24 : majorOnly ? 0.14 : 0.08
+    return { points, toIndex: CITIES.indexOf(b), touchesFocus, baseAlpha }
   })
 }
 
@@ -127,9 +212,13 @@ export function Globe({ className }: { className?: string }) {
     const dots = buildLandDots()
     const arcs = buildArcs()
     const cityVectors = CITIES.map((c) => toVector(c.lon, c.lat))
+    const tierRank: Record<Tier, number> = { focus: 0, major: 1, regional: 2 }
+    const cityDrawOrder = CITIES.map((_, i) => i).sort(
+      (a, b) => tierRank[CITIES[a].tier] - tierRank[CITIES[b].tier],
+    )
 
     const state = {
-      lon0: 20,
+      lon0: 30,
       tilt: 18,
       velocityLon: 0,
       velocityTilt: 0,
@@ -291,21 +380,22 @@ export function Globe({ className }: { className?: string }) {
           ctx.stroke()
         }
 
-        strokeRange(0, ARC_SEGMENTS, 0.14, 1)
+        strokeRange(0, ARC_SEGMENTS, arc.baseAlpha, 1)
 
         if (reducedMotion) {
-          strokeRange(0, ARC_SEGMENTS, 0.55, 1.1)
+          strokeRange(0, ARC_SEGMENTS, arc.touchesFocus ? 0.6 : 0.4, 1.1)
           return
         }
 
-        const local = elapsed - index * ARC_STAGGER_MS
-        if (local < 0) return
-        const phase = (local % ARC_PERIOD_MS) / ARC_PERIOD_MS
+        const offset = ((index * GOLDEN_FRACTION) % 1) * ARC_PERIOD_MS
+        const phase = ((elapsed + offset) % ARC_PERIOD_MS) / ARC_PERIOD_MS
         const head = Math.min(1, phase / 0.35)
         const tail = Math.max(0, Math.min(1, (phase - 0.12) / 0.35))
         const headIndex = Math.round(head * ARC_SEGMENTS)
         const tailIndex = Math.round(tail * ARC_SEGMENTS)
-        if (headIndex > tailIndex) strokeRange(tailIndex, headIndex, 0.95, 1.4)
+        if (headIndex > tailIndex) {
+          strokeRange(tailIndex, headIndex, arc.touchesFocus ? 1 : 0.85, arc.touchesFocus ? 1.6 : 1.2)
+        }
 
         if (head < 1) {
           const p = projected[headIndex]
@@ -322,33 +412,75 @@ export function Globe({ className }: { className?: string }) {
       })
 
       const labelSize = Math.max(9, Math.min(11, size / 60))
-      ctx.font = `500 ${labelSize}px ${fontFamily}`
+      const regionalLabelSize = labelSize - 1.5
       ctx.textBaseline = 'middle'
-      cityVectors.forEach(([x, y, z], i) => {
-        const [sx, sy, depth] = project(x, y, z)
+      const placedLabels: { x0: number; y0: number; x1: number; y1: number }[] = []
+      const focusPulse = reducedMotion ? 0 : (elapsed % 2400) / 2400
+
+      cityDrawOrder.forEach((i) => {
+        const city = CITIES[i]
+        const [sx, sy, depth] = project(...cityVectors[i])
         if (depth <= 0.02) return
         const fade = Math.min(1, depth * 3)
+        const isFocus = city.tier === 'focus'
+        const isRegional = city.tier === 'regional'
+
+        if (isFocus) {
+          ctx.strokeStyle = `rgba(${GOLD}, ${0.5 * fade})`
+          ctx.lineWidth = 1
+          ctx.beginPath()
+          ctx.arc(sx, sy, 6, 0, Math.PI * 2)
+          ctx.stroke()
+          if (focusPulse > 0) {
+            ctx.strokeStyle = `rgba(${GOLD}, ${(1 - focusPulse) * 0.7 * fade})`
+            ctx.beginPath()
+            ctx.arc(sx, sy, 6 + focusPulse * 14, 0, Math.PI * 2)
+            ctx.stroke()
+          }
+        }
 
         const pulse = arrivals[i]
         if (pulse > 0) {
           ctx.strokeStyle = `rgba(${GOLD}, ${pulse * 0.8 * fade})`
           ctx.lineWidth = 1
           ctx.beginPath()
-          ctx.arc(sx, sy, 3 + (1 - pulse) * 12, 0, Math.PI * 2)
+          ctx.arc(sx, sy, 3 + (1 - pulse) * (isRegional ? 8 : 12), 0, Math.PI * 2)
           ctx.stroke()
         }
 
-        ctx.fillStyle = `rgba(${GOLD}, ${fade})`
+        ctx.fillStyle = `rgba(${GOLD}, ${fade * (isRegional ? 0.85 : 1)})`
         ctx.beginPath()
-        ctx.arc(sx, sy, 2.4, 0, Math.PI * 2)
+        ctx.arc(sx, sy, isFocus ? 3.2 : isRegional ? 1.6 : 2.4, 0, Math.PI * 2)
         ctx.fill()
 
-        if (depth > 0.2) {
-          ctx.fillStyle = `rgba(${WHITE}, ${0.62 * Math.min(1, (depth - 0.2) * 4)})`
-          const onRight = sx > cx + R * 0.35
-          ctx.textAlign = onRight ? 'right' : 'left'
-          ctx.fillText(CITIES[i].name.toUpperCase(), onRight ? sx - 7 : sx + 7, sy)
+        const labelThreshold = isRegional ? 0.55 : 0.2
+        if (depth <= labelThreshold) return
+
+        const fontSize = isRegional ? regionalLabelSize : labelSize
+        ctx.font = `${isFocus ? 700 : 500} ${fontSize}px ${fontFamily}`
+        const text = city.name.toUpperCase()
+        const textWidth = ctx.measureText(text).width
+        const onRight = sx > cx + R * 0.35
+        const gap = isFocus ? 10 : 7
+        const tx = onRight ? sx - gap : sx + gap
+        const box = {
+          x0: (onRight ? tx - textWidth : tx) - 2,
+          x1: (onRight ? tx : tx + textWidth) + 2,
+          y0: sy - fontSize / 2 - 2,
+          y1: sy + fontSize / 2 + 2,
         }
+        const collides = placedLabels.some(
+          (b) => box.x0 < b.x1 && box.x1 > b.x0 && box.y0 < b.y1 && box.y1 > b.y0,
+        )
+        if (collides) return
+        placedLabels.push(box)
+
+        const labelFade = Math.min(1, (depth - labelThreshold) * 4)
+        ctx.fillStyle = isFocus
+          ? `rgba(${GOLD}, ${labelFade})`
+          : `rgba(${WHITE}, ${(isRegional ? 0.42 : 0.62) * labelFade})`
+        ctx.textAlign = onRight ? 'right' : 'left'
+        ctx.fillText(text, tx, sy)
       })
     }
 
@@ -372,7 +504,7 @@ export function Globe({ className }: { className?: string }) {
         ref={canvasRef}
         tabIndex={0}
         role="img"
-        aria-label="Interactive globe showing connections between New York, London, Zurich, Dubai, Mumbai, Singapore, Hong Kong, Tokyo, Sydney, São Paulo and Johannesburg. Drag or use arrow keys to rotate."
+        aria-label={`Interactive globe showing ${CITIES.length} connected financial hubs, centred on Blantyre, Malawi, with dense coverage across Africa including Johannesburg, Lagos, Nairobi and Cairo, and global centres such as New York, London, Dubai, Singapore and Tokyo. Drag or use arrow keys to rotate.`}
         className="block size-full cursor-grab touch-pan-y rounded-full focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-gold"
       />
     </div>

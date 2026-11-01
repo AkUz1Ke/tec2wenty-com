@@ -34,7 +34,7 @@ export function Hero() {
       <div className="flex flex-col items-center gap-3 lg:col-span-7">
         <Globe className="aspect-square w-full max-w-[640px]" />
         <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground">
-          11 financial centres <span aria-hidden="true">·</span> Drag to rotate
+          42 hubs <span aria-hidden="true">·</span> 22 in Africa <span aria-hidden="true">·</span> Drag to rotate
         </p>
       </div>
     </section>
