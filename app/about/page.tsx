@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { CompanyTimeline } from '@/components/company-timeline'
+import { FounderBio } from '@/components/founder-bio'
 import { SiteFooter } from '@/components/sections'
 import { SiteHeader } from '@/components/site-header'
 
@@ -42,9 +44,13 @@ export default function AboutPage() {
           <p className="max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
             TEC2WENTY is an investment tracker built for people who think in decades. We focus on fast-growing markets,
             where good ideas are not always reflected in the price, and track them with the same rigour as established
-            centres. Placeholder copy describing the company and its origins.
+            centres.
           </p>
         </section>
+
+        <CompanyTimeline />
+
+        <FounderBio />
 
         <section aria-label="Key facts" className="border-t border-border">
           <dl className="mx-auto grid w-full max-w-7xl grid-cols-2 gap-px bg-border lg:grid-cols-4">
