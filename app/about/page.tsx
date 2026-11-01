@@ -26,7 +26,7 @@ const facts = [
   { label: 'Founded', value: '2026' },
   { label: 'Markets covered', value: '40+' },
   { label: 'Hubs tracked', value: '30' },
-  { label: 'African hub', value: 'Blantyre' },
+  { label: 'Home hub', value: 'Blantyre' },
 ]
 
 export default function AboutPage() {
@@ -40,8 +40,9 @@ export default function AboutPage() {
             Ideas with purpose, measured with discipline.
           </p>
           <p className="max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
-            TEC2WENTY is an investment tracker built for people who think in decades. Placeholder copy describing the
-            company, its origins, and why it pays close attention to young, fast-growing markets across Africa.
+            TEC2WENTY is an investment tracker built for people who think in decades. We focus on fast-growing markets,
+            where good ideas are not always reflected in the price, and track them with the same rigour as established
+            centres. Placeholder copy describing the company and its origins.
           </p>
         </section>
 

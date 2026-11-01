@@ -9,22 +9,22 @@ export function Hero() {
           Investment tracker
         </p>
         <h1 className="text-balance text-5xl font-medium leading-none tracking-tight text-foreground sm:text-6xl lg:text-7xl">
-          Ideas with <span className="text-gold">purpose</span>.
+          Ideas with <span className="animate-color-cycle">purpose</span>.
         </h1>
         <p className="max-w-md text-pretty text-lg leading-relaxed text-muted-foreground">
-          One quiet ledger for every position you hold, across every market that matters. Built for
-          conviction, not noise.
+          Built for fast-growing markets, where good ideas are not always reflected in the price. One
+          quiet ledger for every position, from Blantyre to New York.
         </p>
-        <div className="flex flex-wrap items-center gap-6">
+        <div className="flex flex-wrap items-center gap-4">
           <a
             href="#waitlist"
-            className="inline-flex h-12 items-center rounded-sm bg-foreground px-6 text-sm font-medium uppercase tracking-widest text-background transition-colors hover:bg-gold"
+            className="inline-flex h-12 items-center rounded-sm bg-foreground px-6 text-sm font-medium uppercase tracking-widest text-background transition-colors hover:bg-electric hover:text-white focus-visible:bg-electric focus-visible:text-white focus-visible:outline-none"
           >
             Request access
           </a>
           <a
             href="#how"
-            className="text-sm font-medium uppercase tracking-widest text-muted-foreground underline-offset-8 transition-colors hover:text-foreground hover:underline"
+            className="inline-flex h-12 items-center rounded-sm px-4 text-sm font-medium uppercase tracking-widest text-muted-foreground transition-colors hover:bg-electric hover:text-white focus-visible:bg-electric focus-visible:text-white focus-visible:outline-none"
           >
             How it works
           </a>
@@ -34,7 +34,8 @@ export function Hero() {
       <div className="flex flex-col items-center gap-3 lg:col-span-7">
         <Globe className="aspect-square w-full max-w-[640px]" />
         <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground">
-          42 hubs <span aria-hidden="true">·</span> 22 in Africa <span aria-hidden="true">·</span> Drag to rotate
+          42 hubs <span aria-hidden="true">·</span> Emerging and established markets{' '}
+          <span aria-hidden="true">·</span> Drag to rotate
         </p>
       </div>
     </section>

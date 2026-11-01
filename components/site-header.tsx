@@ -16,7 +16,7 @@ export function SiteHeader() {
       </nav>
       <Link
         href="/#waitlist"
-        className="justify-self-end whitespace-nowrap rounded-sm border border-input px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-gold hover:text-gold"
+        className="justify-self-end whitespace-nowrap rounded-sm border border-input px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-electric hover:bg-electric hover:text-white focus-visible:border-electric focus-visible:bg-electric focus-visible:text-white focus-visible:outline-none"
       >
         Join waitlist
       </Link>

@@ -38,7 +38,7 @@ export function WaitlistForm() {
         <button
           type="submit"
           disabled={pending}
-          className="group inline-flex h-12 items-center justify-center gap-2 rounded-sm bg-foreground px-6 text-sm font-medium uppercase tracking-widest text-background transition-colors hover:bg-gold disabled:opacity-60"
+          className="group inline-flex h-12 items-center justify-center gap-2 rounded-sm bg-foreground px-6 text-sm font-medium uppercase tracking-widest text-background transition-colors hover:bg-electric hover:text-white focus-visible:bg-electric focus-visible:text-white focus-visible:outline-none disabled:opacity-60"
         >
           {pending ? 'Joining' : 'Join waitlist'}
           <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />

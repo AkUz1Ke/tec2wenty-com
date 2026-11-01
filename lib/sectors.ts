@@ -49,7 +49,7 @@ export const sectors: Sector[] = [
     slug: 'energy',
     label: 'Energy',
     title: 'Energy',
-    summary: 'Upstream producers, utilities and the transition to renewables, with a focus on African supply.',
+    summary: 'Upstream producers, utilities and the transition to renewables, with a focus on fast-growing producer markets.',
     seed: 19,
     metrics: [
       { label: 'Brent crude', value: '$78.42', delta: -1.06 },

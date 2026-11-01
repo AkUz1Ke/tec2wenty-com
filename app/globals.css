@@ -69,3 +69,22 @@
     color: var(--background);
   }
 }
+
+@keyframes gold-electric-cycle {
+  0%,
+  100% {
+    color: var(--gold);
+  }
+  50% {
+    color: var(--electric);
+  }
+}
+
+@utility animate-color-cycle {
+  color: var(--gold);
+  animation: gold-electric-cycle 6s ease-in-out infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}

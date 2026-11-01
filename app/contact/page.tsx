@@ -48,7 +48,7 @@ export default function ContactPage() {
                   <span className="text-muted-foreground">{channel.label}</span>
                   <a
                     href={`mailto:${channel.email}`}
-                    className="font-mono text-lg text-foreground transition-colors hover:text-gold focus-visible:text-gold focus-visible:outline-none"
+                    className="-mx-2 rounded-sm px-2 py-1 font-mono text-lg text-foreground transition-colors hover:bg-electric hover:text-white focus-visible:bg-electric focus-visible:text-white focus-visible:outline-none"
                   >
                     {channel.email}
                   </a>

@@ -121,7 +121,16 @@ const ROUTES: [string, string][] = [
 ]
 
 const GOLD = '217, 178, 76'
+const GOLD_RGB = [217, 178, 76] as const
+const ELECTRIC_RGB = [14, 0, 251] as const
+const COLOR_CYCLE_MS = 6000
 const WHITE = '255, 255, 255'
+
+function cycleColor(phase: number): string {
+  const mix = (1 - Math.cos(phase * Math.PI * 2)) / 2
+  const channel = (i: number) => Math.round(GOLD_RGB[i] + (ELECTRIC_RGB[i] - GOLD_RGB[i]) * mix)
+  return `${channel(0)}, ${channel(1)}, ${channel(2)}`
+}
 const DOT_STEP_DEG = 1.25
 const ARC_SEGMENTS = 72
 const ARC_PERIOD_MS = 9000
@@ -362,8 +371,12 @@ export function Globe({ className }: { className?: string }) {
           projected.push({ x: sx, y: sy, on: depth > 0 || (depth > -0.2 && rx * rx + ry * ry > 1) })
         }
 
+        const arcColor = reducedMotion
+          ? GOLD
+          : cycleColor(((elapsed + index * 140) % COLOR_CYCLE_MS) / COLOR_CYCLE_MS)
+
         const strokeRange = (from: number, to: number, alpha: number, width: number) => {
-          ctx.strokeStyle = `rgba(${GOLD}, ${alpha})`
+          ctx.strokeStyle = `rgba(${arcColor}, ${alpha})`
           ctx.lineWidth = width
           ctx.beginPath()
           let drawing = false
@@ -400,7 +413,7 @@ export function Globe({ className }: { className?: string }) {
         if (head < 1) {
           const p = projected[headIndex]
           if (p.on) {
-            ctx.fillStyle = `rgb(${GOLD})`
+            ctx.fillStyle = `rgb(${arcColor})`
             ctx.beginPath()
             ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2)
             ctx.fill()
@@ -504,7 +517,7 @@ export function Globe({ className }: { className?: string }) {
         ref={canvasRef}
         tabIndex={0}
         role="img"
-        aria-label={`Interactive globe showing ${CITIES.length} connected financial hubs, centred on Blantyre, Malawi, with dense coverage across Africa including Johannesburg, Lagos, Nairobi and Cairo, and global centres such as New York, London, Dubai, Singapore and Tokyo. Drag or use arrow keys to rotate.`}
+        aria-label={`Interactive globe showing ${CITIES.length} connected financial hubs, spanning fast-growing markets such as Blantyre, Lagos, Nairobi, Mumbai, Jakarta and São Paulo alongside established centres such as New York, London, Dubai, Singapore and Tokyo. Drag or use arrow keys to rotate.`}
         className="block size-full cursor-grab touch-pan-y rounded-full focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-gold"
       />
     </div>
